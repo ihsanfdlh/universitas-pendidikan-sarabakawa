@@ -9,7 +9,7 @@ use App\Models\TeachingMaterial;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class PublicController extends Controller
 {
@@ -218,7 +218,7 @@ class PublicController extends Controller
         return view('public.materials.show', compact('material', 'relatedMaterials'));
     }
 
-    public function downloadTeachingMaterial(string $slug): StreamedResponse
+    public function downloadTeachingMaterial(string $slug): Response
     {
         $material = TeachingMaterial::query()
             ->where('is_published', true)
