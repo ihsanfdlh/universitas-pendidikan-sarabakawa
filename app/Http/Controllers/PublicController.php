@@ -232,7 +232,10 @@ class PublicController extends Controller
         $downloadName = $material->slug . '.' . $extension;
 
         if ($disk !== 'public') {
-            $publicUrl = Storage::disk($disk)->url($material->file_path);
+            $baseUrl = config("filesystems.disks.{$disk}.url");
+            $publicUrl = $baseUrl
+                ? rtrim($baseUrl, '/') . '/' . ltrim($material->file_path, '/')
+                : Storage::disk($disk)->url($material->file_path);
 
             return redirect()->away($publicUrl . '?download=' . urlencode($downloadName));
         }
