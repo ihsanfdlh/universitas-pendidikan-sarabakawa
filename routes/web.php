@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\TeachingMaterialController;
+use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
@@ -21,3 +27,19 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
+
+Route::middleware(['auth', 'role:admin,editor'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function (): void {
+        Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+        Route::resource('posts', PostController::class)->except(['show']);
+        Route::resource('teaching-materials', TeachingMaterialController::class)->except(['show']);
+
+        Route::middleware('role:admin')->group(function (): void {
+            Route::resource('study-programs', StudyProgramController::class)->except(['show']);
+            Route::resource('facilities', FacilityController::class)->except(['show']);
+            Route::resource('users', UserController::class)->except(['show']);
+        });
+    });
