@@ -129,3 +129,28 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* Restore standard container max-width utilities (prevent --spacing-* tokens from overriding max-w-*) */
+@layer utilities {
+    .max-w-xs {
+        max-width: 20rem;
+    }
+    .max-w-sm {
+        max-width: 24rem;
+    }
+    .max-w-md {
+        max-width: 28rem;
+    }
+    .max-w-lg {
+        max-width: 32rem;
+    }
+    .max-w-xl {
+        max-width: 36rem;
+    }
+    .max-w-2xl {
+        max-width: 42rem;
+    }
+    .max-w-3xl {
+        max-width: 48rem;
+    }
+}

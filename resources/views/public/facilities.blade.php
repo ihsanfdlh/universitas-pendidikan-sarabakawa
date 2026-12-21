@@ -3,43 +3,86 @@
 @section('title', 'Fasilitas Kampus — Universitas Pendidikan Sarabakawa')
 
 @section('content')
-    <section class="bg-deep-navy text-white py-xl border-b border-white/10">
-        <div class="max-w-[1240px] mx-auto px-md md:px-lg space-y-sm">
-            <nav aria-label="Breadcrumb" class="font-label text-label-sm text-white/75 flex items-center gap-xs">
-                <a href="{{ route('home') }}" class="hover:text-accent-gold">Beranda</a>
-                <span>/</span>
-                <span class="text-accent-gold">Fasilitas</span>
+    {{-- 1. Header Halaman & Breadcrumb --}}
+    <section class="bg-deep-navy text-on-deep-navy py-xl md:py-2xl border-b border-surface/10">
+        <div class="max-w-[1240px] mx-auto px-md md:px-lg flex flex-col gap-md">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-xs flex-wrap font-label text-label-sm text-primary-container">
+                <a href="{{ route('home') }}" class="hover:text-accent-gold transition-colors duration-150">Beranda</a>
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+                <span class="text-accent-gold" aria-current="page">Fasilitas Kampus</span>
             </nav>
-            <h1 class="font-headline text-headline-md md:text-headline-lg font-bold">
-                Fasilitas Kampus Modern
-            </h1>
-            <p class="font-body text-body-md text-white/85 max-w-2xl">
-                Sarana dan prasarana penunjang perkuliahan, riset pedagogi, serta praktik microteaching mahasiswa Universitas Pendidikan Sarabakawa.
-            </p>
+
+            <div class="max-w-2xl flex flex-col gap-sm">
+                <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-deep-navy text-balance">
+                    Fasilitas Kampus
+                </h1>
+                <p class="font-body text-body-lg text-primary-container text-pretty">
+                    Infrastruktur akademik terpadu yang menunjang simulasi mengajar, riset literatur digital, dan forum ilmiah berskala nasional di Universitas Pendidikan Sarabakawa.
+                </p>
+            </div>
         </div>
     </section>
 
-    <section class="py-xl bg-background-light">
+    {{-- 2. Daftar Fasilitas Kampus --}}
+    <section class="py-section-y-mobile md:py-section-y bg-background-light">
         <div class="max-w-[1240px] mx-auto px-md md:px-lg">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
                 @foreach ($facilities as $facility)
-                    <article class="bg-surface border border-outline-subtle rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-150 flex flex-col">
-                        <img
-                            src="{{ $facility['image'] }}"
-                            alt="{{ $facility['name'] }}"
-                            class="w-full h-56 object-cover"
-                        >
-                        <div class="p-lg flex-1 space-y-sm">
-                            <span class="inline-block px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
-                                {{ $facility['category'] }}
-                            </span>
-                            <h2 class="font-headline text-title-lg font-bold text-deep-navy">{{ $facility['name'] }}</h2>
-                            <p class="font-body text-body-md text-on-surface-muted leading-relaxed">
-                                {{ $facility['description'] }}
-                            </p>
+                    <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-150">
+                        <div>
+                            <div class="w-full aspect-[4/3] overflow-hidden bg-surface-subtle">
+                                <img
+                                    src="{{ $facility['image'] }}"
+                                    alt="{{ $facility['name'] }} Universitas Pendidikan Sarabakawa"
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                            <div class="p-lg flex flex-col gap-sm">
+                                <span class="self-start inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $facility['badge_class'] }}">
+                                    {{ $facility['category'] }}
+                                </span>
+                                <h2 class="font-title text-title-lg text-on-surface">
+                                    {{ $facility['name'] }}
+                                </h2>
+                                <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                                    {{ $facility['description'] }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-lg py-md border-t border-outline-subtle bg-background-light flex items-center justify-between font-body text-body-sm text-on-surface-muted tabular-nums">
+                            <span>{{ $facility['meta_left'] }}</span>
+                            <span>{{ $facility['meta_right'] }}</span>
                         </div>
                     </article>
                 @endforeach
+            </div>
+
+            {{-- Tautan Lanjutan --}}
+            <div class="mt-2xl bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg md:p-xl flex flex-col md:flex-row md:items-center justify-between gap-md">
+                <div class="flex flex-col gap-xs max-w-xl">
+                    <h2 class="font-headline text-headline-md text-on-surface">
+                        Kenali Program Studi &amp; Sumber Belajar Kami
+                    </h2>
+                    <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                        Temukan program studi keguruan pilihan Anda atau unduh perangkat ajar dari dosen pengampu.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-sm shrink-0">
+                    <a
+                        href="{{ route('study-programs.index') }}"
+                        class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-surface text-deep-navy border border-outline font-label text-label-lg hover:bg-surface-subtle transition-colors duration-150"
+                    >
+                        <span>Program Studi</span>
+                    </a>
+                    <a
+                        href="{{ route('teaching-materials.index') }}"
+                        class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-deep-navy text-on-deep-navy font-label text-label-lg hover:bg-academic-blue transition-colors duration-150"
+                    >
+                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                        <span>Perangkat Ajar</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
