@@ -228,13 +228,18 @@ class PublicController extends Controller
         $material->increment('download_count');
 
         $disk = config('filesystems.media_disk', 'public');
+        $extension = pathinfo($material->file_path, PATHINFO_EXTENSION) ?: strtolower($material->file_type);
+        $downloadName = $material->slug . '.' . $extension;
+
+        if ($disk !== 'public') {
+            $publicUrl = Storage::disk($disk)->url($material->file_path);
+
+            return redirect()->away($publicUrl . '?download=' . urlencode($downloadName));
+        }
 
         if (! Storage::disk($disk)->exists($material->file_path)) {
             abort(404, 'File perangkat ajar tidak ditemukan.');
         }
-
-        $extension = pathinfo($material->file_path, PATHINFO_EXTENSION) ?: strtolower($material->file_type);
-        $downloadName = $material->slug . '.' . $extension;
 
         return Storage::disk($disk)->download($material->file_path, $downloadName);
     }
