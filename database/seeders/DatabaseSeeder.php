@@ -354,7 +354,7 @@ class DatabaseSeeder extends Seeder
             );
 
             $pdfContent = $this->generateSamplePdf($materialData['title'], $materialData['lecturer_name']);
-            Storage::disk('public')->put($materialData['file_path'], $pdfContent);
+            Storage::disk(config('filesystems.media_disk', 'public'))->put($materialData['file_path'], $pdfContent);
         }
     }
 

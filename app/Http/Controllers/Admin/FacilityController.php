@@ -43,7 +43,7 @@ class FacilityController extends Controller
 
         $imagePath = null;
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('facilities', 'public');
+            $imagePath = $request->file('image')->store('facilities', config('filesystems.media_disk', 'public'));
         }
 
         Facility::create([
@@ -76,7 +76,7 @@ class FacilityController extends Controller
         $imagePath = $facility->image;
         if ($request->hasFile('image')) {
             $this->deleteStoredFile($facility->image);
-            $imagePath = $request->file('image')->store('facilities', 'public');
+            $imagePath = $request->file('image')->store('facilities', config('filesystems.media_disk', 'public'));
         }
 
         $facility->update([
@@ -104,8 +104,9 @@ class FacilityController extends Controller
 
     private function deleteStoredFile(?string $path): void
     {
-        if ($path && ! str_starts_with($path, 'images/') && Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
+        $disk = config('filesystems.media_disk', 'public');
+        if ($path && ! str_starts_with($path, 'images/') && Storage::disk($disk)->exists($path)) {
+            Storage::disk($disk)->delete($path);
         }
     }
 }

@@ -59,7 +59,7 @@ class TeachingMaterialController extends Controller
         ]);
 
         $file = $request->file('file');
-        $filePath = $file->store('materials', 'public');
+        $filePath = $file->store('materials', config('filesystems.media_disk', 'public'));
         $fileType = strtoupper($file->getClientOriginalExtension() ?: 'FILE');
         $fileSize = $this->formatBytes($file->getSize());
 
@@ -107,12 +107,13 @@ class TeachingMaterialController extends Controller
         $fileSize = $teachingMaterial->file_size;
 
         if ($request->hasFile('file')) {
-            if ($teachingMaterial->file_path && Storage::disk('public')->exists($teachingMaterial->file_path)) {
-                Storage::disk('public')->delete($teachingMaterial->file_path);
+            $disk = config('filesystems.media_disk', 'public');
+            if ($teachingMaterial->file_path && Storage::disk($disk)->exists($teachingMaterial->file_path)) {
+                Storage::disk($disk)->delete($teachingMaterial->file_path);
             }
 
             $file = $request->file('file');
-            $filePath = $file->store('materials', 'public');
+            $filePath = $file->store('materials', $disk);
             $fileType = strtoupper($file->getClientOriginalExtension() ?: 'FILE');
             $fileSize = $this->formatBytes($file->getSize());
         }
@@ -137,8 +138,9 @@ class TeachingMaterialController extends Controller
 
     public function destroy(TeachingMaterial $teachingMaterial): RedirectResponse
     {
-        if ($teachingMaterial->file_path && Storage::disk('public')->exists($teachingMaterial->file_path)) {
-            Storage::disk('public')->delete($teachingMaterial->file_path);
+        $disk = config('filesystems.media_disk', 'public');
+        if ($teachingMaterial->file_path && Storage::disk($disk)->exists($teachingMaterial->file_path)) {
+            Storage::disk($disk)->delete($teachingMaterial->file_path);
         }
 
         $teachingMaterial->delete();

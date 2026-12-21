@@ -27,7 +27,13 @@ class Facility extends Model
             return asset($this->image);
         }
 
-        return asset('storage/' . ltrim($this->image, '/'));
+        $disk = config('filesystems.media_disk', 'public');
+
+        if ($disk === 'public') {
+            return asset('storage/' . ltrim($this->image, '/'));
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk($disk)->url(ltrim($this->image, '/'));
     }
 
     public function categoryBadgeClass(): string

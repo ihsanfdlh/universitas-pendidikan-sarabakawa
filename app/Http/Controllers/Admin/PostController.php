@@ -50,7 +50,7 @@ class PostController extends Controller
         $thumbnailPath = null;
 
         if ($request->hasFile('thumbnail')) {
-            $thumbnailPath = $request->file('thumbnail')->store('posts', 'public');
+            $thumbnailPath = $request->file('thumbnail')->store('posts', config('filesystems.media_disk', 'public'));
         }
 
         Post::create([
@@ -91,7 +91,7 @@ class PostController extends Controller
 
         if ($request->hasFile('thumbnail')) {
             $this->deleteStoredFile($post->thumbnail);
-            $thumbnailPath = $request->file('thumbnail')->store('posts', 'public');
+            $thumbnailPath = $request->file('thumbnail')->store('posts', config('filesystems.media_disk', 'public'));
         }
 
         $post->update([
@@ -122,8 +122,9 @@ class PostController extends Controller
 
     private function deleteStoredFile(?string $path): void
     {
-        if ($path && ! str_starts_with($path, 'images/') && Storage::disk('public')->exists($path)) {
-            Storage::disk('public')->delete($path);
+        $disk = config('filesystems.media_disk', 'public');
+        if ($path && ! str_starts_with($path, 'images/') && Storage::disk($disk)->exists($path)) {
+            Storage::disk($disk)->delete($path);
         }
     }
 }

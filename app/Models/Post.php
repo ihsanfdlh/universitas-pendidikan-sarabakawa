@@ -45,7 +45,13 @@ class Post extends Model
             return asset($this->thumbnail);
         }
 
-        return asset('storage/' . ltrim($this->thumbnail, '/'));
+        $disk = config('filesystems.media_disk', 'public');
+
+        if ($disk === 'public') {
+            return asset('storage/' . ltrim($this->thumbnail, '/'));
+        }
+
+        return \Illuminate\Support\Facades\Storage::disk($disk)->url(ltrim($this->thumbnail, '/'));
     }
 
     public function typeLabel(): string
