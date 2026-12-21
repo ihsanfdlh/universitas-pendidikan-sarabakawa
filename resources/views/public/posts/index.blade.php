@@ -116,31 +116,31 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
                     @foreach ($posts as $post)
                         <a
-                            href="{{ route('posts.show', $post['slug']) }}"
+                            href="{{ route('posts.show', $post->slug) }}"
                             class="group bg-surface rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-150"
                         >
-                            <div class="w-full aspect-video overflow-hidden {{ $post['bg_class'] }}">
+                            <div class="w-full aspect-video overflow-hidden {{ $post->bgClass() }}">
                                 <img
-                                    src="{{ $post['thumbnail'] }}"
-                                    alt="{{ $post['title'] }}"
+                                    src="{{ $post->thumbnailUrl() }}"
+                                    alt="{{ $post->title }}"
                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                                 >
                             </div>
                             <div class="p-lg flex flex-col gap-sm flex-1 justify-between">
                                 <div class="flex flex-col gap-sm">
                                     <div class="flex items-center justify-between gap-sm">
-                                        <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $post['badge_class'] }}">
-                                            {{ $post['category'] }}
+                                        <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $post->badgeClass() }}">
+                                            {{ $post->typeLabel() }}
                                         </span>
                                         <span class="font-body text-body-sm text-on-surface-muted tabular-nums">
-                                            {{ $post['published_at'] }}
+                                            {{ ($post->published_at ?? $post->created_at)?->translatedFormat('d M Y') }}
                                         </span>
                                     </div>
                                     <h2 class="font-title text-title-lg text-on-surface group-hover:text-academic-blue transition-colors duration-150 text-balance">
-                                        {{ $post['title'] }}
+                                        {{ $post->title }}
                                     </h2>
                                     <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                                        {{ $post['excerpt'] }}
+                                        {{ $post->excerpt }}
                                     </p>
                                 </div>
 

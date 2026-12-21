@@ -34,4 +34,34 @@ class Post extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    public function thumbnailUrl(): string
+    {
+        if (! $this->thumbnail) {
+            return asset('images/berita-1.jpg');
+        }
+
+        if (str_starts_with($this->thumbnail, 'http://') || str_starts_with($this->thumbnail, 'https://') || str_starts_with($this->thumbnail, 'images/')) {
+            return asset($this->thumbnail);
+        }
+
+        return asset('storage/' . ltrim($this->thumbnail, '/'));
+    }
+
+    public function typeLabel(): string
+    {
+        return $this->type === 'pengumuman' ? 'Pengumuman' : 'Berita';
+    }
+
+    public function badgeClass(): string
+    {
+        return $this->type === 'pengumuman'
+            ? 'bg-accent-container text-on-accent-container'
+            : 'bg-primary-container text-on-primary-container';
+    }
+
+    public function bgClass(): string
+    {
+        return $this->type === 'pengumuman' ? 'bg-accent-container' : 'bg-primary-container';
+    }
 }

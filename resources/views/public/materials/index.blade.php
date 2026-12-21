@@ -147,31 +147,31 @@
                         <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg flex flex-col justify-between gap-lg hover:shadow-md transition-shadow duration-150">
                             <div class="flex flex-col gap-sm">
                                 <div class="flex items-center justify-between gap-sm">
-                                    <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $material['badge_class'] }}">
-                                        {{ $material['category'] }}
+                                    <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $material->badgeClass() }}">
+                                        {{ $material->category }}
                                     </span>
                                     <span class="font-label text-label-sm text-on-surface-muted tabular-nums">
-                                        {{ $material['file_type'] }} &bull; {{ $material['file_size'] }}
+                                        {{ $material->file_type }} &bull; {{ $material->file_size }}
                                     </span>
                                 </div>
 
                                 <header class="flex flex-col gap-xs pt-xs">
                                     <h2 class="font-title text-title-lg text-on-surface text-balance">
                                         <a
-                                            href="{{ route('teaching-materials.show', $material['slug']) }}"
+                                            href="{{ route('teaching-materials.show', $material->slug) }}"
                                             class="hover:text-academic-blue transition-colors duration-150"
                                         >
-                                            {{ $material['title'] }}
+                                            {{ $material->title }}
                                         </a>
                                     </h2>
                                     <p class="font-body text-body-sm text-academic-blue">
-                                        {{ $material['study_program'] }}
+                                        {{ $material->studyProgram?->name ?? 'Lintas Program Studi' }}
                                     </p>
                                 </header>
 
                                 <div class="flex items-center gap-xs text-on-surface-muted pt-xs">
                                     <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person</span>
-                                    <span class="font-body text-body-sm">{{ $material['lecturer_name'] }}</span>
+                                    <span class="font-body text-body-sm">{{ $material->lecturer_name }}</span>
                                 </div>
                             </div>
 
@@ -179,19 +179,19 @@
                                 <div class="inline-flex items-center gap-xs text-on-surface-muted tabular-nums">
                                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
                                     <span class="font-label text-label-sm">
-                                        {{ number_format($material['download_count'], 0, ',', '.') }}
+                                        {{ number_format($material->download_count, 0, ',', '.') }}
                                     </span>
                                 </div>
 
                                 <div class="flex items-center gap-sm">
                                     <a
-                                        href="{{ route('teaching-materials.show', $material['slug']) }}"
+                                        href="{{ route('teaching-materials.show', $material->slug) }}"
                                         class="inline-flex items-center justify-center px-md py-sm rounded bg-surface text-deep-navy border border-academic-blue font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-academic-blue transition-colors duration-150"
                                     >
                                         <span>Detail</span>
                                     </a>
                                     <a
-                                        href="{{ route('teaching-materials.download', $material['slug']) }}"
+                                        href="{{ route('teaching-materials.download', $material->slug) }}"
                                         class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-deep-navy text-on-deep-navy font-label text-label-lg hover:bg-academic-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold transition-colors duration-150"
                                     >
                                         <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>

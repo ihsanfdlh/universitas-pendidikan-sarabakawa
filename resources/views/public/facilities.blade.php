@@ -32,31 +32,37 @@
                         <div>
                             <div class="w-full aspect-[4/3] overflow-hidden bg-surface-subtle">
                                 <img
-                                    src="{{ $facility['image'] }}"
-                                    alt="{{ $facility['name'] }} Universitas Pendidikan Sarabakawa"
+                                    src="{{ $facility->imageUrl() }}"
+                                    alt="{{ $facility->name }} Universitas Pendidikan Sarabakawa"
                                     class="w-full h-full object-cover"
                                 >
                             </div>
                             <div class="p-lg flex flex-col gap-sm">
-                                <span class="self-start inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $facility['badge_class'] }}">
-                                    {{ $facility['category'] }}
+                                <span class="self-start inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $facility->categoryBadgeClass() }}">
+                                    {{ $facility->category ?? 'Fasilitas' }}
                                 </span>
                                 <h2 class="font-title text-title-lg text-on-surface">
-                                    {{ $facility['name'] }}
+                                    {{ $facility->name }}
                                 </h2>
                                 <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                                    {{ $facility['description'] }}
+                                    {{ $facility->description }}
                                 </p>
                             </div>
                         </div>
 
-                        <div class="px-lg py-md border-t border-outline-subtle bg-background-light flex items-center justify-between font-body text-body-sm text-on-surface-muted tabular-nums">
-                            <span>{{ $facility['meta_left'] }}</span>
-                            <span>{{ $facility['meta_right'] }}</span>
+                        <div class="px-lg py-md border-t border-outline-subtle bg-background-light flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+                            <span>Fasilitas Kampus</span>
+                            <span>Universitas Pendidikan Sarabakawa</span>
                         </div>
                     </article>
                 @endforeach
             </div>
+
+            @if ($facilities->hasPages())
+                <div class="mt-xl">
+                    {{ $facilities->links() }}
+                </div>
+            @endif
 
             {{-- Tautan Lanjutan --}}
             <div class="mt-2xl bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg md:p-xl flex flex-col md:flex-row md:items-center justify-between gap-md">

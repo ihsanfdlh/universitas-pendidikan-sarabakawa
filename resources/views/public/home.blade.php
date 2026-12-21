@@ -164,23 +164,23 @@
                     <article class="bg-background-light rounded-lg border border-outline-subtle shadow-sm p-lg flex flex-col justify-between gap-md hover:shadow-md transition-shadow duration-150">
                         <div class="flex flex-col gap-md">
                             <div class="flex items-center justify-between gap-sm">
-                                <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $program['badge_class'] }}">
-                                    {{ $program['degree_label'] }}
+                                <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $program->degreeBadgeClass() }}">
+                                    {{ $program->degreeLabel() }}
                                 </span>
-                                <span class="material-symbols-outlined text-headline-md {{ $program['icon_class'] }}" aria-hidden="true">
-                                    {{ $program['icon'] }}
+                                <span class="material-symbols-outlined text-headline-md {{ $program->iconClass() }}" aria-hidden="true">
+                                    {{ $program->iconName() }}
                                 </span>
                             </div>
                             <header class="flex flex-col gap-xs">
-                                <h3 class="font-title text-title-lg text-on-surface">{{ $program['name'] }}</h3>
-                                <p class="font-body text-body-sm text-on-surface-muted">{{ $program['faculty'] }}</p>
+                                <h3 class="font-title text-title-lg text-on-surface">{{ $program->name }}</h3>
+                                <p class="font-body text-body-sm text-on-surface-muted">{{ $program->faculty }}</p>
                             </header>
                             <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                                {{ $program['description'] }}
+                                {{ $program->description }}
                             </p>
                         </div>
                         <div class="pt-sm border-t border-outline-subtle flex items-center justify-between gap-sm">
-                            <span class="font-label text-label-sm text-on-surface-muted">{{ $program['accreditation'] }}</span>
+                            <span class="font-label text-label-sm text-on-surface-muted">{{ $program->accreditation }}</span>
                             <a
                                 href="{{ route('study-programs.index') }}"
                                 class="font-label text-label-lg text-academic-blue hover:text-deep-navy inline-flex items-center gap-xs shrink-0"
@@ -219,27 +219,31 @@
                     <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg flex flex-col justify-between gap-md hover:shadow-md transition-shadow duration-150">
                         <div class="flex flex-col gap-sm">
                             <div class="flex items-center justify-between gap-sm">
-                                <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $material['badge_class'] }}">
-                                    {{ $material['category'] }}
+                                <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $material->badgeClass() }}">
+                                    {{ $material->category }}
                                 </span>
                                 <span class="material-symbols-outlined text-on-surface-muted text-title-lg" aria-hidden="true">
-                                    {{ $material['icon'] }}
+                                    {{ $material->iconName() }}
                                 </span>
                             </div>
                             <header class="flex flex-col gap-xs pt-xs">
-                                <h3 class="font-title text-title-md text-on-surface">{{ $material['title'] }}</h3>
-                                <p class="font-body text-body-sm text-on-surface-muted">{{ $material['lecturer_name'] }}</p>
+                                <h3 class="font-title text-title-md text-on-surface">
+                                    <a href="{{ route('teaching-materials.show', $material->slug) }}" class="hover:text-academic-blue transition-colors duration-150">
+                                        {{ $material->title }}
+                                    </a>
+                                </h3>
+                                <p class="font-body text-body-sm text-on-surface-muted">{{ $material->lecturer_name }}</p>
                             </header>
                         </div>
 
                         <div class="flex flex-col gap-md">
                             <div class="flex items-center justify-between text-body-sm text-on-surface-muted tabular-nums">
-                                <span>{{ $material['file_size'] }}</span>
-                                <span>{{ number_format($material['download_count'], 0, ',', '.') }} unduhan</span>
+                                <span>{{ $material->file_size }}</span>
+                                <span>{{ number_format($material->download_count, 0, ',', '.') }} unduhan</span>
                             </div>
                             <footer class="pt-sm border-t border-outline-subtle">
                                 <a
-                                    href="{{ route('teaching-materials.index') }}"
+                                    href="{{ route('teaching-materials.download', $material->slug) }}"
                                     class="w-full inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-deep-navy text-on-deep-navy font-label text-label-lg hover:bg-academic-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold transition-colors duration-150"
                                 >
                                     <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
@@ -275,30 +279,32 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
                 @foreach ($posts as $post)
                     <a
-                        href="{{ route('posts.index') }}"
+                        href="{{ route('posts.show', $post->slug) }}"
                         class="group bg-background-light rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-150"
                     >
-                        <div class="w-full aspect-video overflow-hidden {{ $post['bg_class'] }}">
+                        <div class="w-full aspect-video overflow-hidden {{ $post->bgClass() }}">
                             <img
-                                src="{{ $post['thumbnail'] }}"
-                                alt="{{ $post['title'] }}"
+                                src="{{ $post->thumbnailUrl() }}"
+                                alt="{{ $post->title }}"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             >
                         </div>
                         <div class="p-lg flex flex-col gap-sm flex-1">
                             <div class="flex items-center justify-between gap-sm">
-                                <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $post['badge_class'] }}">
-                                    {{ $post['type_label'] }}
+                                <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $post->badgeClass() }}">
+                                    {{ $post->typeLabel() }}
                                 </span>
-                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ $post['published_at'] }}</span>
+                                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                                    {{ ($post->published_at ?? $post->created_at)?->translatedFormat('d M Y') }}
+                                </span>
                             </div>
                             <header>
                                 <h3 class="font-title text-title-lg text-on-surface group-hover:text-academic-blue transition-colors duration-150">
-                                    {{ $post['title'] }}
+                                    {{ $post->title }}
                                 </h3>
                             </header>
                             <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                                {{ $post['excerpt'] }}
+                                {{ $post->excerpt }}
                             </p>
                         </div>
                     </a>
@@ -331,15 +337,15 @@
                     <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow duration-150">
                         <div class="w-full aspect-[4/3] overflow-hidden bg-surface-subtle">
                             <img
-                                src="{{ $facility['image'] }}"
-                                alt="{{ $facility['name'] }}"
+                                src="{{ $facility->imageUrl() }}"
+                                alt="{{ $facility->name }}"
                                 class="w-full h-full object-cover"
                             >
                         </div>
                         <div class="p-lg flex flex-col gap-xs">
-                            <h3 class="font-title text-title-lg text-on-surface">{{ $facility['name'] }}</h3>
+                            <h3 class="font-title text-title-lg text-on-surface">{{ $facility->name }}</h3>
                             <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                                {{ $facility['description'] }}
+                                {{ $facility->description }}
                             </p>
                         </div>
                     </article>

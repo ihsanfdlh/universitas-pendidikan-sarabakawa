@@ -42,4 +42,24 @@ class TeachingMaterial extends Model
     {
         return $this->belongsTo(StudyProgram::class);
     }
+
+    public function badgeClass(): string
+    {
+        return match ($this->category) {
+            'RPS' => 'bg-academic-blue text-on-academic-blue',
+            'Modul' => 'bg-accent-gold text-on-accent-gold',
+            'Silabus' => 'bg-deep-navy text-on-deep-navy',
+            default => 'bg-success text-on-success',
+        };
+    }
+
+    public function iconName(): string
+    {
+        return match ($this->category) {
+            'RPS' => 'description',
+            'Modul' => 'menu_book',
+            'Silabus' => 'article',
+            default => 'co_present',
+        };
+    }
 }

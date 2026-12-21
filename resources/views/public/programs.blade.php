@@ -30,38 +30,46 @@
                 @foreach ($studyPrograms as $prodi)
                     <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-150">
                         <div>
-                            <div class="w-full aspect-[4/3] overflow-hidden {{ $prodi['bg_class'] }}">
+                            <div class="w-full aspect-[4/3] overflow-hidden bg-primary-container">
                                 <img
-                                    src="{{ $prodi['image'] }}"
-                                    alt="{{ $prodi['name'] }}"
+                                    src="{{ $prodi->imageUrl() }}"
+                                    alt="{{ $prodi->name }}"
                                     class="w-full h-full object-cover"
                                 >
                             </div>
                             <div class="p-lg flex flex-col gap-sm">
                                 <div class="flex items-center justify-between gap-sm">
-                                    <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $prodi['badge_class'] }}">
-                                        {{ $prodi['degree'] }}
+                                    <span class="inline-flex items-center px-md py-xs rounded-full font-label text-label-sm {{ $prodi->degreeBadgeClass() }}">
+                                        {{ $prodi->degreeLabel() }}
                                     </span>
-                                    <span class="font-label text-label-sm text-academic-blue">
-                                        {{ $prodi['accreditation'] }}
-                                    </span>
+                                    @if ($prodi->accreditation)
+                                        <span class="font-label text-label-sm text-academic-blue">
+                                            {{ $prodi->accreditation }}
+                                        </span>
+                                    @endif
                                 </div>
                                 <h2 class="font-title text-title-lg text-on-surface pt-xs">
-                                    {{ $prodi['name'] }}
+                                    {{ $prodi->name }}
                                 </h2>
                                 <p class="font-body text-body-md text-on-surface-muted text-pretty">
-                                    {{ $prodi['description'] }}
+                                    {{ $prodi->description }}
                                 </p>
                             </div>
                         </div>
 
-                        <div class="px-lg py-md border-t border-outline-subtle bg-background-light flex items-center justify-between font-body text-body-sm text-on-surface-muted tabular-nums">
-                            <span>{{ $prodi['duration'] }}</span>
-                            <span>{{ $prodi['degree_title'] }}</span>
+                        <div class="px-lg py-md border-t border-outline-subtle bg-background-light flex items-center justify-between font-body text-body-sm text-on-surface-muted">
+                            <span>{{ $prodi->faculty ?? 'Universitas Pendidikan Sarabakawa' }}</span>
+                            <span>{{ $prodi->degree }}</span>
                         </div>
                     </article>
                 @endforeach
             </div>
+
+            @if ($studyPrograms->hasPages())
+                <div class="mt-xl">
+                    {{ $studyPrograms->links() }}
+                </div>
+            @endif
 
             {{-- Tautan Lanjutan --}}
             <div class="mt-2xl bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg md:p-xl flex flex-col md:flex-row md:items-center justify-between gap-md">
