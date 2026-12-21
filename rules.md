@@ -42,6 +42,7 @@ Dokumen ini adalah panduan komprehensif untuk meminimalkan penggunaan token (bai
 Jika menggunakan editor berbasis AI, terapkan konfigurasi berikut:
 * **Manfaatkan `.cursorignore` / `.gitignore`:** Kecualikan folder dan file besar yang tidak perlu dibaca AI seperti `node_modules/`, `dist/`, `build/`, `*.lock` (`package-lock.json`, `yarn.lock`), file log, dan aset media.
 * **Gunakan Tag File Spesifik:** Selalu gunakan `@nama-file` secara spesifik daripada membiarkan AI melakukan pencarian ke seluruh repositori (`@codebase`) untuk masalah kecil.
+* **Hindari Baca Ulang File:** Jangan membaca ulang file atau baris yang sudah pernah dibaca pada sesi yang sama, kecuali file tersebut telah diubah.
 * **Gunakan Model Sesuai Kebutuhan:** Pakai model yang lebih kecil/cepat/murah (seperti *Flash* atau *Haiku*) untuk tugas sederhana (refactoring kecil, formatting, regex) dan simpan model besar untuk arsitektur kompleks.
 
 ---
