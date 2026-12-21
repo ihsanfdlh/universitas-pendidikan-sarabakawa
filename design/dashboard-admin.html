@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Universitas Pendidikan Sarabakawa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5696530bb173cfdd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F2942',
+        'on-deep-navy': '#FFFFFF',
+        'academic-blue': '#1E4E8C',
+        'on-academic-blue': '#FFFFFF',
+        'accent-gold': '#D97706',
+        'on-accent-gold': '#0F172A',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#0F2942',
+        'secondary-container': '#ECF0FF',
+        'on-secondary-container': '#003062',
+        'background-light': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#EFF1F3',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#43474D',
+        'outline': '#C3C6CE',
+        'outline-subtle': '#E0E2EA',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section-y': '72px',
+        'section-y-mobile': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background-light text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Kiri Deep Navy (Desktop) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-deep-navy text-on-deep-navy border-r border-surface/10 justify-between">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="p-lg border-b border-surface/10 flex items-center gap-sm">
+          <div class="w-10 h-10 rounded bg-surface/10 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-accent-gold" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" fill="currentColor"></path>
+              <path d="M6 11.5V16.5C6 18.7 8.7 20.5 12 20.5C15.3 20.5 18 18.7 18 16.5V11.5L12 14.8L6 11.5Z" fill="#FFFFFF" fill-opacity="0.9"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-on-deep-navy leading-tight" data-design-text-token="title-md">Sarabakawa</span>
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Admin Panel</span>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi Admin -->
+        <nav aria-label="Menu Admin" class="p-md flex flex-col gap-xs">
+          <a href="DashboardAdmin.html" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded bg-academic-blue text-on-academic-blue font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../berita/DaftarBerita.html" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">newspaper</span>
+            <span>Berita &amp; Pengumuman</span>
+          </a>
+          <a href="KelolaPerangkatAjar.html" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+            <span>Perangkat Ajar</span>
+          </a>
+          <a href="../program-fasilitas/ProgramFasilitas.html" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="../program-fasilitas/ProgramFasilitas.html#fasilitas" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">apartment</span>
+            <span>Fasilitas</span>
+          </a>
+          <a href="#manajemen-user" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span>Manajemen User</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Logout -->
+      <div class="p-md border-t border-surface/10">
+        <a href="LoginAdmin.html" class="flex items-center gap-sm px-md py-sm rounded text-primary-container hover:bg-error hover:text-on-error font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Bar -->
+      <header class="bg-surface border-b border-outline-subtle px-md md:px-xl py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm min-w-0">
+          <button id="admin-mobile-toggle" type="button" aria-label="Buka menu admin" aria-expanded="false" aria-controls="admin-mobile-drawer" class="lg:hidden inline-flex items-center justify-center p-sm rounded bg-surface text-on-surface border border-outline-subtle hover:bg-surface-subtle">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col min-w-0">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dashboard Admin</h1>
+            <p class="font-body text-body-sm text-on-surface-muted hidden sm:block" data-design-text-token="body-sm">Ringkasan aktivitas portal akademik &amp; repositori perangkat ajar</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-md shrink-0">
+          <div class="hidden sm:flex flex-col items-end">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Dr. Budi Hartono</span>
+            <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Super Admin</span>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-deep-navy text-on-deep-navy flex items-center justify-center font-label text-label-lg" aria-hidden="true">
+            BH
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Drawer Admin -->
+      <div id="admin-mobile-drawer" hidden class="lg:hidden bg-deep-navy text-on-deep-navy p-md flex flex-col gap-xs">
+        <a href="DashboardAdmin.html" aria-current="page" class="px-md py-sm rounded bg-academic-blue text-on-academic-blue font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+        <a href="../berita/DaftarBerita.html" class="px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg" data-design-text-token="label-lg">Berita &amp; Pengumuman</a>
+        <a href="KelolaPerangkatAjar.html" class="px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg" data-design-text-token="label-lg">Perangkat Ajar</a>
+        <a href="../program-fasilitas/ProgramFasilitas.html" class="px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg" data-design-text-token="label-lg">Program Studi</a>
+        <a href="../program-fasilitas/ProgramFasilitas.html#fasilitas" class="px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg" data-design-text-token="label-lg">Fasilitas</a>
+        <a href="#manajemen-user" class="px-md py-sm rounded text-primary-container hover:bg-surface/10 font-label text-label-lg" data-design-text-token="label-lg">Manajemen User</a>
+        <a href="LoginAdmin.html" class="mt-xs px-md py-sm rounded bg-error text-on-error font-label text-label-lg" data-design-text-token="label-lg">Logout</a>
+      </div>
+
+      <!-- Konten Dashboard -->
+      <main class="flex-1 p-md md:p-xl flex flex-col gap-xl">
+
+        <!-- 4 Kartu Statistik -->
+        <section aria-label="Statistik Portal">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-lg items-stretch">
+            <!-- Stat 1 -->
+            <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Berita</span>
+                <span class="font-display text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">36</span>
+                <span class="font-body text-body-sm text-success tabular-nums" data-design-text-token="body-sm">+4 bulan ini</span>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-primary-container text-deep-navy flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">newspaper</span>
+              </div>
+            </article>
+
+            <!-- Stat 2 -->
+            <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Perangkat Ajar</span>
+                <span class="font-display text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">48</span>
+                <span class="font-body text-body-sm text-success tabular-nums" data-design-text-token="body-sm">+9 terbit baru</span>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+              </div>
+            </article>
+
+            <!-- Stat 3 -->
+            <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Unduhan</span>
+                <span class="font-display text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">12.480</span>
+                <span class="font-body text-body-sm text-success tabular-nums" data-design-text-token="body-sm">+18% minggu ini</span>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">download</span>
+              </div>
+            </article>
+
+            <!-- Stat 4 -->
+            <article class="bg-surface rounded-lg border border-outline-subtle shadow-sm p-lg flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Total Program Studi</span>
+                <span class="font-display text-headline-lg text-deep-navy tabular-nums" data-design-text-token="headline-lg">12</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">S1, S2 &amp; PPG</span>
+              </div>
+              <div class="w-12 h-12 rounded-lg bg-primary-container text-academic-blue flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">school</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Grid 2 Tabel: Perangkat Ajar Terbaru & Aktivitas Unduhan -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-lg items-start">
+
+          <!-- Tabel 1: Perangkat Ajar Terbaru -->
+          <section class="xl:col-span-7 bg-surface rounded-lg border border-outline-subtle shadow-sm overflow-hidden min-w-0">
+            <div class="p-md md:p-lg border-b border-outline-subtle flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Perangkat Ajar Terbaru</h2>
+              <a href="KelolaPerangkatAjar.html" class="font-label text-label-lg text-academic-blue hover:text-deep-navy transition-colors duration-state-change shrink-0" data-design-text-token="label-lg">
+                Kelola Semua
+              </a>
+            </div>
+
+            <!-- Mobile List View (<768px) -->
+            <div class="md:hidden divide-y divide-outline-subtle">
+              <article class="p-md flex flex-col gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">RPS Pembelajaran Berbasis Proyek SD</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dr. Ratna Wijaya, M.Pd.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex flex-wrap items-center gap-xs">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-academic-blue text-on-academic-blue font-label text-label-sm" data-design-text-token="label-sm">RPS</span>
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">1.240 unduhan</span>
+                </div>
+              </article>
+
+              <article class="p-md flex flex-col gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Modul Ajar Asesmen Formatif Digital</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Bagus Santoso, M.Kom.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex flex-wrap items-center gap-xs">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent-gold text-on-accent-gold font-label text-label-sm" data-design-text-token="label-sm">Modul</span>
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">985 unduhan</span>
+                </div>
+              </article>
+
+              <article class="p-md flex flex-col gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Silabus Pedagogi Inklusif</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Prof. Siti Aminah, Ph.D.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex flex-wrap items-center gap-xs">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-deep-navy text-on-deep-navy font-label text-label-sm" data-design-text-token="label-sm">Silabus</span>
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Draft</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">742 unduhan</span>
+                </div>
+              </article>
+
+              <article class="p-md flex flex-col gap-sm">
+                <div class="flex flex-col gap-xs">
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Panduan Praktik Microteaching</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dr. Arif Rahman, M.Pd.</p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-sm">
+                  <div class="flex flex-wrap items-center gap-xs">
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Bahan Ajar</span>
+                    <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                  </div>
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">1.518 unduhan</span>
+                </div>
+              </article>
+            </div>
+
+            <!-- Desktop Table View (>=768px) -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-background-light border-b border-outline-subtle">
+                    <th class="px-lg py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Judul</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kategori</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Status</th>
+                    <th class="px-lg py-sm font-label text-label-sm text-on-surface-muted text-right" data-design-text-token="label-sm">Unduhan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                  <tr>
+                    <td class="px-lg py-md">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">RPS Pembelajaran Berbasis Proyek SD</p>
+                      <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dr. Ratna Wijaya, M.Pd.</p>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-academic-blue text-on-academic-blue font-label text-label-sm" data-design-text-token="label-sm">RPS</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                    </td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface" data-design-text-token="body-sm">1.240</td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Modul Ajar Asesmen Formatif Digital</p>
+                      <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Bagus Santoso, M.Kom.</p>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-accent-gold text-on-accent-gold font-label text-label-sm" data-design-text-token="label-sm">Modul</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                    </td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface" data-design-text-token="body-sm">985</td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Silabus Pedagogi Inklusif</p>
+                      <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Prof. Siti Aminah, Ph.D.</p>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-deep-navy text-on-deep-navy font-label text-label-sm" data-design-text-token="label-sm">Silabus</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm" data-design-text-token="label-sm">Draft</span>
+                    </td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface" data-design-text-token="body-sm">742</td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Panduan Praktik Microteaching</p>
+                      <p class="text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dr. Arif Rahman, M.Pd.</p>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Bahan Ajar</span>
+                    </td>
+                    <td class="px-md py-md">
+                      <span class="inline-flex items-center px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+                    </td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface" data-design-text-token="body-sm">1.518</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tabel 2: Aktivitas Unduhan -->
+          <section class="xl:col-span-5 bg-surface rounded-lg border border-outline-subtle shadow-sm overflow-hidden min-w-0">
+            <div class="p-md md:p-lg border-b border-outline-subtle flex items-center justify-between gap-md">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Aktivitas Unduhan</h2>
+              <span class="font-label text-label-sm text-on-surface-muted shrink-0" data-design-text-token="label-sm">Hari Ini</span>
+            </div>
+
+            <!-- Mobile List View (<768px) -->
+            <div class="md:hidden divide-y divide-outline-subtle">
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Panduan Microteaching</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Mahasiswa PPG</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-sm">09:42</span>
+              </div>
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">RPS PjBL SD</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">SDN 04 Bandung</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-sm">09:15</span>
+              </div>
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Modul Asesmen Digital</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Dosen S2 MTP</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-sm">08:50</span>
+              </div>
+              <div class="p-md flex items-center justify-between gap-md">
+                <div class="flex flex-col gap-xs min-w-0">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">RPS Geometri Analitik</span>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Mahasiswa S1</span>
+                </div>
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums shrink-0" data-design-text-token="label-sm">08:12</span>
+              </div>
+            </div>
+
+            <!-- Desktop Table View (>=768px) -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-background-light border-b border-outline-subtle">
+                    <th class="px-lg py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Dokumen</th>
+                    <th class="px-md py-sm font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Asal</th>
+                    <th class="px-lg py-sm font-label text-label-sm text-on-surface-muted text-right" data-design-text-token="label-sm">Waktu</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                  <tr>
+                    <td class="px-lg py-md font-title text-title-md text-on-surface" data-design-text-token="title-md">Panduan Microteaching</td>
+                    <td class="px-md py-md text-on-surface-muted" data-design-text-token="body-sm">Mahasiswa PPG</td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface-muted" data-design-text-token="body-sm">09:42</td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md font-title text-title-md text-on-surface" data-design-text-token="title-md">RPS PjBL SD</td>
+                    <td class="px-md py-md text-on-surface-muted" data-design-text-token="body-sm">SDN 04 Bandung</td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface-muted" data-design-text-token="body-sm">09:15</td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md font-title text-title-md text-on-surface" data-design-text-token="title-md">Modul Asesmen Digital</td>
+                    <td class="px-md py-md text-on-surface-muted" data-design-text-token="body-sm">Dosen S2 MTP</td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface-muted" data-design-text-token="body-sm">08:50</td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md font-title text-title-md text-on-surface" data-design-text-token="title-md">RPS Geometri Analitik</td>
+                    <td class="px-md py-md text-on-surface-muted" data-design-text-token="body-sm">Mahasiswa S1</td>
+                    <td class="px-lg py-md text-right tabular-nums text-on-surface-muted" data-design-text-token="body-sm">08:12</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('admin-mobile-toggle');
+      var drawer = document.getElementById('admin-mobile-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

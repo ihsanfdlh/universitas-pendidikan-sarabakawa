@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Universitas Pendidikan Sarabakawa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5696530bb173cfdd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-navy': '#0F2942',
+        'on-deep-navy': '#FFFFFF',
+        'academic-blue': '#1E4E8C',
+        'on-academic-blue': '#FFFFFF',
+        'accent-gold': '#D97706',
+        'on-accent-gold': '#0F172A',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#6E3900',
+        'primary-container': '#E9F1FF',
+        'on-primary-container': '#0F2942',
+        'secondary-container': '#ECF0FF',
+        'on-secondary-container': '#003062',
+        'background-light': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#EFF1F3',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#43474D',
+        'outline': '#C3C6CE',
+        'outline-subtle': '#E0E2EA',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section-y': '72px',
+        'section-y-mobile': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background-light text-on-surface font-body antialiased">
+  <main class="min-h-screen flex flex-col items-center justify-center p-md md:p-lg bg-background-light">
+    <div class="w-full max-w-md flex flex-col gap-lg">
+
+      <!-- Kartu Login Terpusat -->
+      <section aria-labelledby="login-heading" class="bg-surface rounded-xl border border-outline-subtle shadow-md p-xl flex flex-col gap-lg">
+        <!-- Logo & Identitas Institusi -->
+        <div class="flex flex-col items-center text-center gap-md">
+          <div class="w-14 h-14 rounded-lg bg-deep-navy flex items-center justify-center shadow-sm">
+            <svg class="w-8 h-8 text-accent-gold" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L2 8.5L12 14L22 8.5L12 3Z" fill="currentColor"></path>
+              <path d="M6 11.5V16.5C6 18.7 8.7 20.5 12 20.5C15.3 20.5 18 18.7 18 16.5V11.5L12 14.8L6 11.5Z" fill="#FFFFFF" fill-opacity="0.9"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-academic-blue" data-design-text-token="label-sm">Panel Administrasi Portal</span>
+            <h1 id="login-heading" class="font-headline text-headline-md text-deep-navy text-balance" data-design-text-token="headline-md">
+              Universitas Pendidikan Sarabakawa
+            </h1>
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+              Masuk menggunakan akun staf akademik atau administrator yang terdaftar.
+            </p>
+          </div>
+        </div>
+
+        <!-- Form Login -->
+        <form id="login-form" action="DashboardAdmin.html" class="flex flex-col gap-md">
+          <!-- Input Email -->
+          <div class="flex flex-col gap-xs">
+            <label for="admin-email" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Email Institusi</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-muted text-title-md absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="admin-email" name="email" type="email" required autocomplete="email" placeholder="admin@sarabakawa.ac.id" class="w-full pl-2xl pr-md py-sm rounded border border-outline bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-academic-blue focus:ring-2 focus:ring-academic-blue/20">
+            </div>
+          </div>
+
+          <!-- Input Password -->
+          <div class="flex flex-col gap-xs">
+            <label for="admin-password" class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-muted text-title-md absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="admin-password" name="password" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full pl-2xl pr-2xl py-sm rounded border border-outline bg-surface text-on-surface font-body text-body-md placeholder:text-on-surface-muted focus:border-academic-blue focus:ring-2 focus:ring-academic-blue/20">
+              <button id="toggle-password" type="button" aria-label="Tampilkan kata sandi" class="absolute right-sm top-1/2 -translate-y-1/2 p-xs rounded text-on-surface-muted hover:text-deep-navy transition-colors duration-state-change">
+                <span id="password-eye-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Checkbox Ingat Saya -->
+          <div class="flex items-center justify-between gap-sm pt-xs">
+            <label class="inline-flex items-center gap-sm cursor-pointer">
+              <input id="remember-me" type="checkbox" class="w-4 h-4 rounded-sm border-outline text-deep-navy focus:ring-academic-blue">
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Ingat saya</span>
+            </label>
+            <a href="#lupa-sandi" class="font-label text-label-sm text-academic-blue hover:text-deep-navy transition-colors duration-state-change" data-design-text-token="label-sm">
+              Lupa password?
+            </a>
+          </div>
+
+          <!-- Tombol Masuk -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-sm w-full inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-deep-navy text-on-deep-navy font-label text-label-lg hover:bg-academic-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Kembali ke Portal Utama -->
+      <div class="text-center">
+        <a href="../beranda/Beranda.html" class="inline-flex items-center gap-xs font-label text-label-sm text-on-surface-muted hover:text-deep-navy transition-colors duration-state-change" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Website Utama</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-password');
+      var pwdInput = document.getElementById('admin-password');
+      var eyeIcon = document.getElementById('password-eye-icon');
+      if (toggleBtn && pwdInput && eyeIcon) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = pwdInput.type === 'password';
+          pwdInput.type = isPassword ? 'text' : 'password';
+          eyeIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
